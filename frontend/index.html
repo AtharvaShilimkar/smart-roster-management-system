@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Roster Management System | DATASTRAW</title>
+  <title>Smart Roster System | DATASTRAW</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -13,13 +13,13 @@
         extend: {
           colors: {
             brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              500: '#6366f1',
+              600: '#5b50ea',
+              700: '#4e43e0',
+              800: '#4338ca',
+              900: '#3730a3',
             }
           }
         }
@@ -34,44 +34,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-teal-500 selection:text-white">
+<body class="bg-[#f4f5fa] text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
   <!-- Top Announcement / System Bar -->
-  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+  <header class="border-b border-[#e5e7f0] bg-white sticky top-0 z-40">
     <div class="max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       
       <!-- Logo & System Info -->
-      <div class="flex items-center space-x-4">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-teal-500/20 text-white font-black text-xl tracking-tighter">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-[#5b50ea] flex items-center justify-center shadow-md shadow-indigo-500/20 text-white font-black text-xl tracking-tighter">
           DS
         </div>
         <div>
           <div class="flex items-center space-x-2">
-            <h1 class="text-base font-bold text-white tracking-tight">Smart Roster System</h1>
-            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20">Operations Engine</span>
+            <h1 class="text-base font-extrabold text-slate-900 tracking-tight">Smart Roster System</h1>
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#f3e8ff] text-[#7c3aed] border border-[#e9d5ff]">Operations Engine</span>
           </div>
-          <p class="text-xs text-slate-400">Multi-Brand D2C Scheduling & Real-Time Conflict Solver</p>
+          <p class="text-xs text-slate-500">Multi-Brand D2C Scheduling & Real-Time Conflict Solver</p>
         </div>
       </div>
 
       <!-- Quick Metrics Bar -->
-      <div class="hidden xl:flex items-center space-x-6 text-xs border-x border-slate-800 px-6">
+      <div class="hidden xl:flex items-center space-x-6 text-xs border-x border-[#e5e7f0] px-6">
         <div class="flex flex-col">
-          <span class="text-slate-400">Active Staff</span>
-          <span class="text-sm font-semibold text-slate-200" id="kpi-staff">32</span>
+          <span class="text-slate-500">Active Staff</span>
+          <span class="text-sm font-extrabold text-slate-900" id="kpi-staff">32</span>
         </div>
         <div class="flex flex-col">
-          <span class="text-slate-400">Brands Covered</span>
-          <span class="text-sm font-semibold text-slate-200" id="kpi-brands">14</span>
+          <span class="text-slate-500">Brands Covered</span>
+          <span class="text-sm font-extrabold text-slate-900" id="kpi-brands">14</span>
         </div>
         <div class="flex flex-col">
-          <span class="text-slate-400">Operational Compliance</span>
-          <span class="text-sm font-bold text-emerald-400" id="kpi-compliance">92.4%</span>
+          <span class="text-slate-500">Operational Compliance</span>
+          <span class="text-sm font-extrabold text-emerald-600" id="kpi-compliance">100%</span>
         </div>
         <div class="flex flex-col">
-          <span class="text-slate-400">Critical Gaps</span>
-          <span class="text-sm font-bold text-rose-400 flex items-center gap-1" id="kpi-critical">
-            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          <span class="text-slate-500">Critical Gaps</span>
+          <span class="text-sm font-extrabold text-rose-600 flex items-center gap-1.5" id="kpi-critical">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
             <span id="kpi-critical-count">0</span>
           </span>
         </div>
@@ -80,9 +80,9 @@
       <!-- Header Action Controls -->
       <div class="flex items-center space-x-3">
         <!-- Month Picker -->
-        <div class="flex items-center bg-slate-800 rounded-lg p-1 border border-slate-700">
-          <i data-lucide="calendar" class="w-4 h-4 text-slate-400 ml-2"></i>
-          <select id="month-selector" class="bg-transparent text-xs text-slate-200 font-medium px-2 py-1 outline-none cursor-pointer">
+        <div class="flex items-center bg-white rounded-lg px-2 py-1 border border-[#e2e4ef] shadow-sm">
+          <i data-lucide="calendar" class="w-4 h-4 text-slate-500 ml-1"></i>
+          <select id="month-selector" class="bg-transparent text-xs text-slate-800 font-semibold px-2 py-1 outline-none cursor-pointer">
             <option value="2026-11" selected>November 2026</option>
             <option value="2026-12">December 2026</option>
             <option value="2027-01">January 2027</option>
@@ -90,29 +90,29 @@
         </div>
 
         <!-- Smart Auto-Rebalance -->
-        <button id="btn-rebalance" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 transition">
+        <button id="btn-rebalance" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-[#5b50ea] hover:bg-[#4e43e0] text-xs font-semibold text-white shadow-sm transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">Auto-Resolve Gaps</span>
         </button>
 
         <!-- Export Dropdown -->
         <div class="relative inline-block text-left group">
-          <button class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition">
+          <button class="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 border border-[#e2e4ef] shadow-sm transition">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Export</span>
           </button>
-          <div class="absolute right-0 mt-1 w-36 bg-slate-800 border border-slate-700 rounded-lg shadow-xl py-1 hidden group-hover:block z-50">
-            <a href="/api/export/excel?month=2026-11" id="export-excel-link" class="flex items-center px-3 py-2 text-xs text-slate-200 hover:bg-slate-700">
-              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 mr-2 text-emerald-400"></i> Excel (.xlsx)
+          <div class="absolute right-0 mt-1 w-36 bg-white border border-[#e2e4ef] rounded-lg shadow-xl py-1 hidden group-hover:block z-50">
+            <a href="/api/export/excel?month=2026-11" id="export-excel-link" class="flex items-center px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 font-medium">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 mr-2 text-emerald-600"></i> Excel (.xlsx)
             </a>
-            <a href="/api/export/csv?month=2026-11" id="export-csv-link" class="flex items-center px-3 py-2 text-xs text-slate-200 hover:bg-slate-700">
-              <i data-lucide="file-text" class="w-3.5 h-3.5 mr-2 text-sky-400"></i> CSV Format
+            <a href="/api/export/csv?month=2026-11" id="export-csv-link" class="flex items-center px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 font-medium">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 mr-2 text-sky-600"></i> CSV Format
             </a>
           </div>
         </div>
 
         <!-- Reset Button -->
-        <button id="btn-reset-db" title="Reset to initial seed benchmark data" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 border border-slate-700 transition">
+        <button id="btn-reset-db" title="Reset to initial seed benchmark data" class="p-2 rounded-lg bg-white hover:bg-slate-50 text-slate-500 hover:text-slate-800 border border-[#e2e4ef] shadow-sm transition">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
         </button>
       </div>
@@ -120,38 +120,38 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
-      <nav class="flex space-x-2 py-2 overflow-x-auto no-scrollbar text-xs">
-        <button data-tab="company" class="nav-tab active flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-teal-300 bg-teal-500/10 border border-teal-500/20">
+    <div class="max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#e5e7f0]">
+      <nav class="flex space-x-1 py-1.5 overflow-x-auto no-scrollbar text-xs">
+        <button data-tab="company" class="nav-tab active flex items-center space-x-2 px-3 py-1.5 rounded-lg font-semibold text-[#5b50ea] bg-[#ede9fe] border border-[#ddd6fe]">
           <i data-lucide="layout-grid" class="w-4 h-4"></i>
           <span>Company Matrix</span>
         </button>
-        <button data-tab="pods" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+        <button data-tab="pods" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/60">
           <i data-lucide="users-2" class="w-4 h-4"></i>
           <span>Pod-Wise View</span>
         </button>
-        <button data-tab="brands" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+        <button data-tab="brands" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/60">
           <i data-lucide="store" class="w-4 h-4"></i>
           <span>Brand Coverage</span>
         </button>
-        <button data-tab="processes" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+        <button data-tab="processes" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/60">
           <i data-lucide="git-merge" class="w-4 h-4"></i>
           <span>Process-Wise View</span>
         </button>
-        <button data-tab="employee" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+        <button data-tab="employee" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/60">
           <i data-lucide="user" class="w-4 h-4"></i>
           <span>Employee Profile</span>
         </button>
-        <button data-tab="conflicts" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
-          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+        <button data-tab="conflicts" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/60">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
           <span>Conflicts & Gaps</span>
-          <span id="tab-conflicts-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-500 text-white">0</span>
+          <span id="tab-conflicts-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#ede9fe] text-[#6d28d9]">0</span>
         </button>
-        <button data-tab="simulator" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
-          <i data-lucide="flask-conical" class="w-4 h-4 text-indigo-400"></i>
+        <button data-tab="simulator" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/60">
+          <i data-lucide="flask-conical" class="w-4 h-4 text-indigo-500"></i>
           <span>Change Simulator</span>
         </button>
-        <button data-tab="database" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+        <button data-tab="database" class="nav-tab flex items-center space-x-2 px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/60">
           <i data-lucide="database" class="w-4 h-4"></i>
           <span>Configuration Master</span>
         </button>
@@ -160,18 +160,18 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-[1700px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="flex-1 max-w-[1700px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
     <!-- 1. TAB: COMPANY MATRIX VIEW -->
     <section id="view-company" class="tab-content active space-y-4">
       <!-- Toolbar & Legend -->
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-3 rounded-xl shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#e5e7f0] p-3 rounded-2xl shadow-sm">
         <div class="flex items-center space-x-3 flex-1 min-w-[260px]">
           <div class="relative flex-1 max-w-xs">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-            <input type="text" id="company-search" placeholder="Search employee, brand, or skill..." class="w-full pl-9 pr-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-200 placeholder-slate-400 outline-none focus:border-teal-500">
+            <input type="text" id="company-search" placeholder="Search employee, brand, or skill..." class="w-full pl-9 pr-3 py-1.5 bg-white border border-[#e2e4ef] rounded-xl text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-[#5b50ea] transition">
           </div>
-          <select id="filter-pod" class="bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg px-2.5 py-1.5 outline-none">
+          <select id="filter-pod" class="bg-white border border-[#e2e4ef] text-xs text-slate-700 font-medium rounded-xl px-3 py-1.5 outline-none cursor-pointer">
             <option value="ALL">All Operational Pods</option>
             <option value="POD-1">Alpha Pod (D2C Essentials)</option>
             <option value="POD-2">Beta Pod (Omnichannel & F&B)</option>
@@ -181,39 +181,39 @@
         </div>
 
         <!-- Shift Legend -->
-        <div class="flex items-center space-x-3 text-[11px] text-slate-300 font-medium">
+        <div class="flex items-center space-x-3 text-[11px] text-slate-700 font-medium">
           <div class="flex items-center space-x-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-bold text-[9px]">W</span>
+            <span class="w-4 h-4 rounded bg-[#e6f8ef] border border-[#bbf7d0] text-[#16a34a] flex items-center justify-center font-bold text-[9px]">W</span>
             <span>Working</span>
           </div>
           <div class="flex items-center space-x-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-bold text-[9px]">BK</span>
+            <span class="w-4 h-4 rounded bg-[#ede9fe] border border-[#ddd6fe] text-[#6d28d9] flex items-center justify-center font-bold text-[9px]">BK</span>
             <span>Backup</span>
           </div>
           <div class="flex items-center space-x-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-slate-800 border border-slate-700 text-slate-400 flex items-center justify-center font-bold text-[9px]">WO</span>
+            <span class="w-4 h-4 rounded bg-[#f1f5f9] border border-[#e2e8f0] text-[#64748b] flex items-center justify-center font-bold text-[9px]">WO</span>
             <span>Weekly Off</span>
           </div>
           <div class="flex items-center space-x-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center font-bold text-[9px]">LV</span>
+            <span class="w-4 h-4 rounded bg-[#fee2e2] border border-[#fecaca] text-[#e11d48] flex items-center justify-center font-bold text-[9px]">LV</span>
             <span>Planned Leave</span>
           </div>
           <div class="flex items-center space-x-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-bold text-[9px]">CO</span>
+            <span class="w-4 h-4 rounded bg-[#fef3c7] border border-[#fde68a] text-[#d97706] flex items-center justify-center font-bold text-[9px]">CO</span>
             <span>Comp Off</span>
           </div>
           <div class="flex items-center space-x-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-sky-500/20 border border-sky-500/40 text-sky-300 flex items-center justify-center font-bold text-[9px]">H</span>
+            <span class="w-4 h-4 rounded bg-[#e0f2fe] border border-[#bae6fd] text-[#0284c7] flex items-center justify-center font-bold text-[9px]">H</span>
             <span>Public Holiday</span>
           </div>
         </div>
       </div>
 
-      <!-- Matrix Grid -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
-        <div class="overflow-x-auto max-h-[70vh] relative" id="matrix-container">
-          <!-- Dynamic Matrix Injected by app.js -->
-          <div class="p-8 text-center text-slate-400">Loading company monthly roster...</div>
+      <!-- Matrix Grid Container -->
+      <div class="bg-white border border-[#e5e7f0] rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto max-h-[72vh] relative" id="matrix-container">
+          <!-- Dynamic Matrix Injected by views.js -->
+          <div class="p-8 text-center text-slate-500">Loading company monthly roster...</div>
         </div>
       </div>
     </section>
@@ -223,9 +223,9 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="pod-cards-container">
         <!-- Rendered by views.js -->
       </div>
-      <div id="pod-detail-section" class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
-        <h3 class="text-sm font-bold text-white mb-4 flex items-center space-x-2">
-          <i data-lucide="users" class="w-4 h-4 text-teal-400"></i>
+      <div id="pod-detail-section" class="bg-white border border-[#e5e7f0] rounded-2xl p-6 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center space-x-2">
+          <i data-lucide="users" class="w-4 h-4 text-[#5b50ea]"></i>
           <span id="pod-detail-title">Pod Staff & Coverage</span>
         </h3>
         <div id="pod-roster-table" class="overflow-x-auto"></div>
@@ -234,10 +234,10 @@
 
     <!-- 3. TAB: BRAND COVERAGE VIEW -->
     <section id="view-brands" class="tab-content hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-xl">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#e5e7f0] p-4 rounded-2xl shadow-sm">
         <div class="flex items-center space-x-3">
-          <label class="text-xs font-semibold text-slate-300">Select Brand:</label>
-          <select id="brand-select" class="bg-slate-800 border border-slate-700 text-xs text-white rounded-lg px-3 py-1.5 font-medium outline-none">
+          <label class="text-xs font-semibold text-slate-700">Select Brand:</label>
+          <select id="brand-select" class="bg-white border border-[#e2e4ef] text-xs text-slate-900 rounded-lg px-3 py-1.5 font-semibold outline-none shadow-sm cursor-pointer">
             <!-- Populated via JS -->
           </select>
         </div>
@@ -246,13 +246,13 @@
         </div>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
+      <div class="bg-white border border-[#e5e7f0] rounded-2xl p-6 shadow-sm">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          <h3 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
             <span>Daily Brand Operational Health Matrix</span>
           </h3>
-          <span class="text-xs text-slate-400">Showing requirements vs active staffed resources</span>
+          <span class="text-xs text-slate-500">Showing requirements vs active staffed resources</span>
         </div>
         <div id="brand-coverage-calendar" class="space-y-4">
           <!-- Populated via JS -->
@@ -263,39 +263,39 @@
     <!-- 4. TAB: PROCESSES VIEW -->
     <section id="view-processes" class="tab-content hidden space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-          <div class="text-xs text-slate-400">Customer Support (CS)</div>
-          <div class="text-xl font-bold text-teal-400 mt-1" id="proc-cs-count">18 Certified</div>
-          <div class="text-[11px] text-slate-500 mt-1">Direct inquiries, Live chat, Escalations</div>
+        <div class="bg-white border border-[#e5e7f0] p-4 rounded-2xl shadow-sm">
+          <div class="text-xs text-slate-500">Customer Support (CS)</div>
+          <div class="text-xl font-bold text-[#5b50ea] mt-1" id="proc-cs-count">18 Certified</div>
+          <div class="text-[11px] text-slate-400 mt-1">Direct inquiries, Live chat, Escalations</div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-          <div class="text-xs text-slate-400">Abandoned Cart (ACC)</div>
-          <div class="text-xl font-bold text-indigo-400 mt-1" id="proc-acc-count">12 Certified</div>
-          <div class="text-[11px] text-slate-500 mt-1">Outbound recovery, WhatsApp, Offers</div>
+        <div class="bg-white border border-[#e5e7f0] p-4 rounded-2xl shadow-sm">
+          <div class="text-xs text-slate-500">Abandoned Cart (ACC)</div>
+          <div class="text-xl font-bold text-indigo-600 mt-1" id="proc-acc-count">12 Certified</div>
+          <div class="text-[11px] text-slate-400 mt-1">Outbound recovery, WhatsApp, Offers</div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-          <div class="text-xs text-slate-400">Non-Delivery Reports (NDR)</div>
-          <div class="text-xl font-bold text-amber-400 mt-1" id="proc-ndr-count">15 Certified</div>
-          <div class="text-[11px] text-slate-500 mt-1">RTO prevention, Carrier dispute handling</div>
+        <div class="bg-white border border-[#e5e7f0] p-4 rounded-2xl shadow-sm">
+          <div class="text-xs text-slate-500">Non-Delivery Reports (NDR)</div>
+          <div class="text-xl font-bold text-amber-600 mt-1" id="proc-ndr-count">15 Certified</div>
+          <div class="text-[11px] text-slate-400 mt-1">RTO prevention, Carrier dispute handling</div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-          <div class="text-xs text-slate-400">Retention & Loyalty (RET)</div>
-          <div class="text-xl font-bold text-emerald-400 mt-1" id="proc-ret-count">9 Certified</div>
-          <div class="text-[11px] text-slate-500 mt-1">Subscription renewals & VIP care</div>
+        <div class="bg-white border border-[#e5e7f0] p-4 rounded-2xl shadow-sm">
+          <div class="text-xs text-slate-500">Retention & Loyalty (RET)</div>
+          <div class="text-xl font-bold text-emerald-600 mt-1" id="proc-ret-count">9 Certified</div>
+          <div class="text-[11px] text-slate-400 mt-1">Subscription renewals & VIP care</div>
         </div>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
-        <h3 class="text-sm font-bold text-white mb-4">Process Distribution Across Brands</h3>
+      <div class="bg-white border border-[#e5e7f0] rounded-2xl p-6 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-4">Process Distribution Across Brands</h3>
         <div id="process-table" class="overflow-x-auto"></div>
       </div>
     </section>
 
     <!-- 5. TAB: EMPLOYEE PROFILE VIEW -->
     <section id="view-employee" class="tab-content hidden space-y-6">
-      <div class="flex items-center space-x-3 bg-slate-900 border border-slate-800 p-4 rounded-xl">
-        <label class="text-xs font-semibold text-slate-300">Select Employee:</label>
-        <select id="employee-select" class="bg-slate-800 border border-slate-700 text-xs text-white rounded-lg px-3 py-1.5 font-medium outline-none">
+      <div class="flex items-center space-x-3 bg-white border border-[#e5e7f0] p-4 rounded-2xl shadow-sm">
+        <label class="text-xs font-semibold text-slate-700">Select Employee:</label>
+        <select id="employee-select" class="bg-white border border-[#e2e4ef] text-xs text-slate-900 rounded-lg px-3 py-1.5 font-semibold outline-none shadow-sm cursor-pointer">
           <!-- Injected via JS -->
         </select>
       </div>
@@ -307,15 +307,15 @@
 
     <!-- 6. TAB: CONFLICTS & GAPS HUB -->
     <section id="view-conflicts" class="tab-content hidden space-y-6">
-      <div class="flex items-center justify-between bg-slate-900 border border-slate-800 p-4 rounded-xl">
+      <div class="flex items-center justify-between bg-white border border-[#e5e7f0] p-4 rounded-2xl shadow-sm">
         <div>
-          <h2 class="text-sm font-bold text-white flex items-center space-x-2">
-            <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-400"></i>
+          <h2 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-500"></i>
             <span>Real-Time Operational Conflicts & Coverage Gaps</span>
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">The system prevents silent failures by evaluating brand operating calendars, leave constraints, and staffing thresholds.</p>
+          <p class="text-xs text-slate-500 mt-0.5">The system prevents silent failures by evaluating brand operating calendars, leave constraints, and staffing thresholds.</p>
         </div>
-        <button id="btn-revalidate" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 transition">
+        <button id="btn-revalidate" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-xs text-slate-700 border border-[#e2e4ef] shadow-sm transition">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>Re-Validate Rules</span>
         </button>
@@ -329,38 +329,38 @@
 
     <!-- 7. TAB: CHANGE SIMULATOR -->
     <section id="view-simulator" class="tab-content hidden space-y-6">
-      <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl shadow-sm">
+      <div class="bg-white border border-[#e5e7f0] p-6 rounded-2xl shadow-sm">
         <div class="max-w-3xl">
-          <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold mb-2">
+          <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-[#ede9fe] text-[#6d28d9] border border-[#ddd6fe] text-xs font-semibold mb-2">
             <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
             <span>Dynamic Change Simulation (What-If Analysis)</span>
           </div>
-          <h2 class="text-lg font-bold text-white">Simulate Employee Unavailability & Measure Impact</h2>
-          <p class="text-xs text-slate-400 mt-1">
+          <h2 class="text-lg font-bold text-slate-900">Simulate Employee Unavailability & Measure Impact</h2>
+          <p class="text-xs text-slate-500 mt-1">
             Section 3.F Requirement: Test how the roster responds when an employee managing all brand processes becomes unavailable. The engine evaluates single vs multi-resource impact, detects uncovered gaps, and computes ranked backup options.
           </p>
 
           <form id="sim-form" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Employee</label>
-              <select id="sim-emp" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Employee</label>
+              <select id="sim-emp" class="w-full bg-white border border-[#e2e4ef] rounded-lg px-3 py-2 text-xs text-slate-800 outline-none shadow-sm cursor-pointer">
                 <!-- Injected via JS -->
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Start Date</label>
-              <input type="date" id="sim-start" value="2026-11-15" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Start Date</label>
+              <input type="date" id="sim-start" value="2026-11-15" class="w-full bg-white border border-[#e2e4ef] rounded-lg px-3 py-2 text-xs text-slate-800 outline-none shadow-sm">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">End Date</label>
-              <input type="date" id="sim-end" value="2026-11-17" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">End Date</label>
+              <input type="date" id="sim-end" value="2026-11-17" class="w-full bg-white border border-[#e2e4ef] rounded-lg px-3 py-2 text-xs text-slate-800 outline-none shadow-sm">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Reason</label>
-              <input type="text" id="sim-reason" value="Urgent Family Emergency" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Reason</label>
+              <input type="text" id="sim-reason" value="Urgent Family Emergency" class="w-full bg-white border border-[#e2e4ef] rounded-lg px-3 py-2 text-xs text-slate-800 outline-none shadow-sm">
             </div>
             <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
-              <button type="submit" class="flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 font-semibold text-xs text-white shadow-lg shadow-rose-600/20 transition">
+              <button type="submit" class="flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-[#5b50ea] hover:bg-[#4e43e0] font-semibold text-xs text-white shadow-sm transition">
                 <i data-lucide="zap" class="w-4 h-4"></i>
                 <span>Simulate Absence & Validate Roster</span>
               </button>
@@ -370,7 +370,7 @@
       </div>
 
       <!-- Simulation Results Container -->
-      <div id="sim-results" class="hidden bg-slate-900 border border-slate-800 p-6 rounded-xl space-y-4">
+      <div id="sim-results" class="hidden bg-white border border-[#e5e7f0] p-6 rounded-2xl shadow-sm space-y-4">
         <!-- Results injected dynamically -->
       </div>
     </section>
@@ -379,34 +379,34 @@
     <section id="view-database" class="tab-content hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Brands Card -->
-        <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+        <div class="bg-white border border-[#e5e7f0] p-5 rounded-2xl shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-              <i data-lucide="store" class="w-4 h-4 text-teal-400"></i>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="store" class="w-4 h-4 text-[#5b50ea]"></i>
               <span>Brands & Operating Policies</span>
             </h3>
-            <span class="text-xs text-slate-400">14 Brands Configured</span>
+            <span class="text-xs text-slate-500 font-medium">14 Brands Configured</span>
           </div>
           <div class="max-h-80 overflow-y-auto space-y-2 pr-1" id="master-brands-list"></div>
         </div>
 
         <!-- Pods Card -->
-        <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+        <div class="bg-white border border-[#e5e7f0] p-5 rounded-2xl shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-              <i data-lucide="users-2" class="w-4 h-4 text-indigo-400"></i>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="users-2" class="w-4 h-4 text-indigo-600"></i>
               <span>Operational Pods & Pod Leads</span>
             </h3>
-            <span class="text-xs text-slate-400">4 Pods</span>
+            <span class="text-xs text-slate-500 font-medium">4 Pods</span>
           </div>
           <div class="max-h-80 overflow-y-auto space-y-2 pr-1" id="master-pods-list"></div>
         </div>
 
         <!-- Public Holidays Card -->
-        <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+        <div class="bg-white border border-[#e5e7f0] p-5 rounded-2xl shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-              <i data-lucide="calendar" class="w-4 h-4 text-sky-400"></i>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="calendar" class="w-4 h-4 text-sky-600"></i>
               <span>Public Holidays & Calendar Exemptions</span>
             </h3>
           </div>
@@ -414,10 +414,10 @@
         </div>
 
         <!-- Planned Leaves Card -->
-        <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+        <div class="bg-white border border-[#e5e7f0] p-5 rounded-2xl shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-              <i data-lucide="plane-takeoff" class="w-4 h-4 text-rose-400"></i>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="plane-takeoff" class="w-4 h-4 text-rose-500"></i>
               <span>Approved Planned Leaves & Comp-Offs</span>
             </h3>
           </div>
@@ -429,26 +429,26 @@
   </main>
 
   <!-- Cell Edit Modal -->
-  <div id="cell-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
-      <button id="modal-close" class="absolute right-4 top-4 text-slate-400 hover:text-white">
+  <div id="cell-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white border border-[#e2e4ef] rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
+      <button id="modal-close" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
       <div class="flex items-center space-x-3 mb-4">
-        <div class="w-9 h-9 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold">
+        <div class="w-9 h-9 rounded-xl bg-[#ede9fe] text-[#6d28d9] flex items-center justify-center font-bold">
           <i data-lucide="edit-3" class="w-4 h-4"></i>
         </div>
         <div>
-          <h3 class="text-sm font-bold text-white" id="modal-emp-name">Priya Sharma</h3>
-          <p class="text-xs text-slate-400" id="modal-date">Date: 2026-11-12 (Thursday)</p>
+          <h3 class="text-sm font-bold text-slate-900" id="modal-emp-name">Priya Sharma</h3>
+          <p class="text-xs text-slate-500" id="modal-date">Date: 2026-11-12 (Thursday)</p>
         </div>
       </div>
 
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Shift Status</label>
-          <select id="modal-status-select" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white outline-none focus:border-teal-500">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Shift Status</label>
+          <select id="modal-status-select" class="w-full bg-white border border-[#e2e4ef] rounded-xl p-2.5 text-xs text-slate-900 outline-none focus:border-[#5b50ea] shadow-sm">
             <option value="WORKING">WORKING (On Active Duty)</option>
             <option value="WEEKLY_OFF">WEEKLY_OFF (Scheduled Weekly Off)</option>
             <option value="PLANNED_LEAVE">PLANNED_LEAVE (Approved Leave)</option>
@@ -458,20 +458,20 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Override Reason / Manager Note</label>
-          <input type="text" id="modal-note" placeholder="e.g. Swapped Sunday shift with Aman" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-teal-500">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Override Reason / Manager Note</label>
+          <input type="text" id="modal-note" placeholder="e.g. Swapped Sunday shift with Aman" class="w-full bg-white border border-[#e2e4ef] rounded-xl p-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-[#5b50ea] shadow-sm">
         </div>
 
-        <div class="pt-3 border-t border-slate-800 flex justify-end space-x-2">
-          <button id="modal-cancel-btn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-medium">Cancel</button>
-          <button id="modal-save-btn" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs text-white font-semibold">Save & Re-Validate</button>
+        <div class="pt-3 border-t border-[#f1f2f6] flex justify-end space-x-2">
+          <button id="modal-cancel-btn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 font-semibold transition">Cancel</button>
+          <button id="modal-save-btn" class="px-4 py-2 rounded-xl bg-[#5b50ea] hover:bg-[#4e43e0] text-xs text-white font-semibold transition shadow-sm">Save & Re-Validate</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Notification Toast -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-xs z-50 transform translate-y-20 opacity-0 transition-all duration-300">
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-xs z-50 transform translate-y-20 opacity-0 transition-all duration-300">
     <div id="toast-icon"></div>
     <div id="toast-msg"></div>
   </div>

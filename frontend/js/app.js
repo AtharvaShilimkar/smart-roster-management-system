@@ -70,9 +70,9 @@ function updateKPIs(kpis) {
   const badge = document.getElementById('tab-conflicts-badge');
   badge.innerText = kpis.critical_conflicts + kpis.warning_conflicts;
   if (kpis.critical_conflicts > 0) {
-    badge.className = 'px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-500 text-white animate-pulse';
+    badge.className = 'px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-500 text-white';
   } else {
-    badge.className = 'px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300';
+    badge.className = 'px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#ede9fe] text-[#6d28d9]';
   }
 }
 
@@ -113,11 +113,11 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const targetTab = btn.getAttribute('data-tab');
       document.querySelectorAll('.nav-tab').forEach(b => {
-        b.classList.remove('active', 'text-teal-300', 'bg-teal-500/10', 'border', 'border-teal-500/20');
-        b.classList.add('text-slate-400');
+        b.classList.remove('active', 'text-[#5b50ea]', 'bg-[#ede9fe]', 'border', 'border-[#ddd6fe]');
+        b.classList.add('text-slate-600');
       });
-      btn.classList.add('active', 'text-teal-300', 'bg-teal-500/10', 'border', 'border-teal-500/20');
-      btn.classList.remove('text-slate-400');
+      btn.classList.add('active', 'text-[#5b50ea]', 'bg-[#ede9fe]', 'border', 'border-[#ddd6fe]');
+      btn.classList.remove('text-slate-600');
 
       document.querySelectorAll('.tab-content').forEach(section => {
         section.classList.add('hidden');

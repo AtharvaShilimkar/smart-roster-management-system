@@ -68,7 +68,7 @@ function renderSimulationResults(data) {
   let conflictsHtml = '';
   if (newly_impacted_conflicts.length === 0) {
     conflictsHtml = `
-      <div class="p-4 bg-emerald-950/20 border border-emerald-500/30 rounded-lg text-emerald-300 text-xs">
+      <div class="p-4 bg-[#e6f8ef] border border-[#bbf7d0] rounded-xl text-[#16a34a] text-xs font-medium">
         ✓ No operational coverage gaps created! The employee's assigned brands had redundant multi-resource staffing or were non-operational on these dates.
       </div>
     `;
@@ -77,12 +77,12 @@ function renderSimulationResults(data) {
       let recsHtml = '';
       if (c.backup_recommendations && c.backup_recommendations.length > 0) {
         recsHtml = `
-          <div class="mt-2 space-y-1">
-            <div class="text-[10px] text-slate-400 font-semibold">Recommended Backups:</div>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-[10px] text-slate-500 font-bold">Recommended Backups:</div>
             ${c.backup_recommendations.slice(0, 3).map(b => `
-              <div class="flex items-center justify-between bg-slate-800 px-2 py-1 rounded text-[11px]">
-                <span class="text-teal-300 font-medium">${b.employee_name} (${b.pod_id})</span>
-                <button class="px-2 py-0.5 rounded bg-teal-600 hover:bg-teal-500 text-[10px] text-white"
+              <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-[#e2e4ef] text-[11px] shadow-xs">
+                <span class="text-[#5b50ea] font-bold">${b.employee_name} (${b.pod_id})</span>
+                <button class="px-2.5 py-1 rounded-md bg-[#5b50ea] hover:bg-[#4e43e0] text-[10px] font-bold text-white shadow-xs"
                         onclick="assignConflictBackup('${c.id}', '${b.employee_id}')">
                   1-Click Assign
                 </button>
@@ -93,12 +93,12 @@ function renderSimulationResults(data) {
       }
 
       conflictsHtml += `
-        <div class="p-3 bg-rose-950/30 border border-rose-500/40 rounded-lg text-xs space-y-1">
+        <div class="p-3.5 bg-[#fff5f5] border border-[#fecaca] rounded-xl text-xs space-y-1">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-rose-300">${c.brand_name} [${c.process}]</span>
-            <span class="font-mono text-[10px] text-slate-400">${c.date}</span>
+            <span class="font-bold text-rose-600">${c.brand_name} [${c.process}]</span>
+            <span class="font-mono text-[10px] text-slate-500">${c.date}</span>
           </div>
-          <p class="text-slate-300 text-[11px]">${c.explanation}</p>
+          <p class="text-slate-700 text-[11px]">${c.explanation}</p>
           ${recsHtml}
         </div>
       `;
@@ -106,19 +106,19 @@ function renderSimulationResults(data) {
   }
 
   container.innerHTML = `
-    <div class="border-b border-slate-800 pb-3">
+    <div class="border-b border-[#f1f2f6] pb-3">
       <div class="flex items-center space-x-2">
-        <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
-        <h3 class="text-sm font-bold text-white">Impact Assessment: ${employee_name}</h3>
+        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+        <h3 class="text-sm font-bold text-slate-900">Impact Assessment: ${employee_name}</h3>
       </div>
-      <p class="text-xs text-slate-400 mt-1">
-        Absence applied across dates: <span class="font-mono text-slate-200">${affected_dates.join(', ')}</span>.
-        Detected <span class="font-bold text-rose-400 font-mono">${newly_impacted_conflicts.length} newly triggered operational coverage gaps</span>.
+      <p class="text-xs text-slate-500 mt-1">
+        Absence applied across dates: <span class="font-mono font-bold text-slate-800">${affected_dates.join(', ')}</span>.
+        Detected <span class="font-bold text-rose-600 font-mono">${newly_impacted_conflicts.length} newly triggered operational coverage gaps</span>.
       </p>
     </div>
 
     <div class="space-y-2 mt-4">
-      <div class="text-xs font-semibold text-slate-300">Detailed Brand Impact & Actionable Resolutions:</div>
+      <div class="text-xs font-semibold text-slate-700">Detailed Brand Impact & Actionable Resolutions:</div>
       ${conflictsHtml}
     </div>
   `;
