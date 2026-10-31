@@ -191,18 +191,11 @@ Open your browser and navigate to: **`http://127.0.0.1:8000`**
 The application is containerized and ready for 1-click deployment on
 platforms like Render, Railway, Fly.io, or Hugging Face Spaces:
 
-### Option A: Railway / Render
+### Render
 
 1.  Link your GitHub repository.
 2.  Build command: `pip install -r requirements.txt`
 3.  Start command: `uvicorn backend.main:app --host 0.0.0.0 --port 8000`
-
-### Option B: Docker
-
-``` bash
-docker build -t smart-roster-system .
-docker run -p 8000:8000 smart-roster-system
-```
 
 ------------------------------------------------------------------------
 
