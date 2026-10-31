@@ -194,36 +194,3 @@ The system never fails silently or produces a fictional valid schedule when hard
 3. **Historical Fairness & Burnout Analytics:** An analytics dashboard tracking historical weekend distribution, overtime hours, and comp-off balances across employees over a 6-month trailing window.
 4. **Direct Slack / WhatsApp Integration:** Webhook triggers notifying team members when their published monthly roster is finalized or when a backup shift is assigned.
 
----
-
-## 🎬 3–5 Minute Demo Walkthrough Guide
-
-When recording your demo video, follow this structured walkthrough:
-
-1. **Introduction (30s):**
-   - Introduce the problem: D2C customer operations managing 14 brands and 32 employees across 4 operational pods.
-   - Point out the fundamental challenge: 80% single-resource accounts + 365-day brand calendars vs. 5-day human work weeks.
-2. **Company Roster & Multi-Level Views (60s):**
-   - Walk through the **Company Matrix**: 32 employees, 30 days, sticky headers, shift badges.
-   - Switch to **Pod-Wise View**: Explain Alpha, Beta, Gamma, Delta pods and Pod Lead responsibilities.
-   - Switch to **Brand Coverage View**: Highlight GlowSkin Care (365 days, single resource) vs. Apex Athleisure (multi-resource).
-3. **Conflict Detection & Assisted Resolution (60s):**
-   - Open **Conflicts & Gaps Hub**: Show how the system caught the coverage gaps during Priya's planned leave (Nov 12-14).
-   - Show the **Smart Backup Recommendations**: Point out the match scoring and click **"Assign Backup"** to resolve the gap live.
-4. **Handling Dynamic Changes ("What-If" Simulator) (60s):**
-   - Navigate to **Change Simulator**: Select a single-resource operator, simulate an emergency absence, and submit.
-   - Show how the engine immediately flags newly triggered brand gaps and provides ranked replacement options.
-5. **Auto-Rebalance & Export (30s):**
-   - Click **"Auto-Resolve Gaps"** in the top bar to show automated heuristic rebalancing.
-   - Download the **Excel (.xlsx)** or **CSV** export to show spreadsheet deliverables.
-
----
-
-## 📬 Submission Checklist
-
-- [x] Working Application URL (Deployable via Docker / Render / Railway)
-- [x] GitHub Repository with source code, setup instructions, and `.env.example`
-- [x] Comprehensive answers to all 8 questions in README (Section 8)
-- [x] Approach Note (`approach_note.md`) explaining architecture and trade-offs
-- [x] Automated unit test suite with 100% pass rate (`pytest backend/ -v`)
-- [x] Interactive browser application featuring all required views, conflict detection, cell editor, and change simulator
