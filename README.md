@@ -1,6 +1,5 @@
 # Smart Roster Management System
 
-> **DATASTRAW Tech Internship Assessment Test**\
 > An enterprise-grade, browser-based intelligent roster management
 > application built for customer experience & operations teams managing
 > multi-brand D2C accounts.
